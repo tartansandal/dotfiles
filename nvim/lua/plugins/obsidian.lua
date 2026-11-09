@@ -15,6 +15,24 @@ for _, w in ipairs({
   end
 end
 
+-- Open (creating from the daily template if needed) today's daily note in a
+-- named workspace. `:Obsidian workspace X | Obsidian today` is not enough:
+-- since upstream #925, `today` resolves the vault from the *current buffer*
+-- before falling back to the active workspace, so pressing <leader>op from a
+-- Work note opened the Work daily. Passing `dir` pins the vault explicitly.
+-- The workspace switch is still needed so Obsidian.opts and the templates
+-- folder come from the target vault.
+local function open_today(name)
+  return function()
+    vim.cmd("Obsidian workspace " .. name)
+    local note = require("obsidian.daily").daily({ dir = Obsidian.workspace.root })
+    if not note:exists() then
+      note:write()
+    end
+    note:open()
+  end
+end
+
 return {
   {
     "mfussenegger/nvim-lint",
@@ -306,12 +324,12 @@ return {
     keys = {
       {
         "<leader>op",
-        "<cmd>Obsidian workspace Personal<cr><cmd>Obsidian today<cr>",
+        open_today("Personal"),
         desc = "Today's Personal Daily",
       },
       {
         "<leader>ow",
-        "<cmd>Obsidian workspace Work<cr><cmd>Obsidian today<cr>",
+        open_today("Work"),
         desc = "Today's Work Daily",
       },
       -- Date-range picker over dailies, both ends inclusive: tomorrow down to
