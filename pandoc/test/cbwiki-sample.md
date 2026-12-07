@@ -29,6 +29,7 @@ Mixed nesting:
 
 A [labelled link](https://example.com) and a bare <https://example.com>.
 An internal page reference: [Algorithm Team - Wiki](235602).
+A link labelled with code: [`ruff`](https://docs.astral.sh/ruff/).
 
 ```python
 def f(*args, **kwargs):

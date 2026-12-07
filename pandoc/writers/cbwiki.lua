@@ -96,6 +96,14 @@ Writer.Inline.Link = function(el)
   if label == target or label == '' then
     return concat { literal('['), literal(target), literal(']') }
   end
+  -- Code in the label renders as {{...}}, and a leading one makes "[{" --
+  -- which cbX parses as a plugin call, breaking the link. Fall back to the
+  -- plain label: losing the monospace beats losing the link.
+  local has_code = false
+  pandoc.Inlines(el.content):walk { Code = function() has_code = true end }
+  if has_code then
+    return concat { literal('['), literal(escape(label)), literal('|'), literal(target), literal(']') }
+  end
   return concat { literal('['), Writer.Inlines(el.content), literal('|'), literal(target), literal(']') }
 end
 
