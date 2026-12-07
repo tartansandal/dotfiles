@@ -87,6 +87,17 @@ return {
           --     max_attempts = 2,
           --   },
           -- },
+          snippets = {
+            opts = {
+              -- snippets.local/ is gitignored, for per-machine private
+              -- snippets. Files from both dirs merge per filetype, and a
+              -- missing dir is skipped. friendly-snippets is added separately.
+              search_paths = {
+                vim.fn.stdpath("config") .. "/snippets",
+                vim.fn.stdpath("config") .. "/snippets.local",
+              },
+            },
+          },
           emoji = {
             module = "blink-emoji",
             name = "emoji",
