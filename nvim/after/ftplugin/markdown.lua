@@ -71,7 +71,13 @@ map(
 -- the markup is destined for a browser, so the converted text goes to the
 -- system clipboard rather than replacing the draft in place.
 local function cbwiki(input, args)
-  local cmd = vim.list_extend({ "cbwiki" }, args or {})
+  -- ~/bin (the symlink to ~/dotfiles/bin) is not on PATH in every login
+  -- environment, so fall back to the script's home in the dotfiles repo.
+  local exe = "cbwiki"
+  if vim.fn.executable(exe) == 0 then
+    exe = vim.fn.expand("~/dotfiles/bin/cbwiki")
+  end
+  local cmd = vim.list_extend({ exe }, args or {})
   -- vim.fn.system(cmd, nil) passes v:null, which reaches the child as the
   -- literal text "v:null" on stdin; omit the argument entirely instead.
   local out = input and vim.fn.system(cmd, input) or vim.fn.system(cmd)
