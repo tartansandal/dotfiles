@@ -1,4 +1,4 @@
--- Configure formatters: stylua, shfmt, ruff_format, sqlfmt, clang_format
+-- Configure formatters: stylua, shfmt, ruff_format, sqlfmt, clang_format, xmllint
 return {
   {
     -- clang-format ships with Xcode's CLT on macOS but isn't on PATH, and isn't
@@ -42,6 +42,8 @@ return {
         sql = { "sqlfmt" },
         cpp = { "clang_format" },
         c = { "clang_format" },
+        -- On demand only: autoformat is disabled for xml in after/ftplugin/xml.lua
+        xml = { "xmllint" },
       },
     },
   },
