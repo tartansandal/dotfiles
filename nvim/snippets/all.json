@@ -1,0 +1,12 @@
+{
+  "ISO date": {
+    "prefix": "isodate",
+    "body": ["${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}"],
+    "description": "Today's date as YYYY-MM-DD"
+  },
+  "TODO comment": {
+    "prefix": "todo",
+    "body": ["${LINE_COMMENT} TODO: ${1:description}$0"],
+    "description": "TODO comment using the filetype's comment marker"
+  }
+}
