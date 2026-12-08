@@ -8,6 +8,20 @@ return {
       indent = { enabled = true, scope = { enabled = false } },
       image = {
         enabled = true,
+        -- Obsidian embeds (`![[name.png]]`) carry a bare filename, and the
+        -- vault keeps attachments in `Files/` (obsidian.nvim's
+        -- attachments.folder). Snacks only searches the note's dir, the cwd
+        -- and its `img_dirs` under those, so notes in Cards/ or
+        -- Daily/YYYY/WW/ never find the image. Look in the nearest ancestor
+        -- `Files/` first; returning nil falls back to snacks' own search.
+        resolve = function(file, src)
+          if src:find("/") or src:find("^%w%w+://") then
+            return nil
+          end
+          local root = vim.fs.root(file, "Files")
+          local path = root and vim.fs.joinpath(root, "Files", src)
+          return path and vim.uv.fs_stat(path) and path or nil
+        end,
         -- Snacks replaces list-valued options wholesale rather than merging
         -- them (`config.merge` in snacks/init.lua assigns when the incoming
         -- value is a list), so the defaults have to be restated to add one
